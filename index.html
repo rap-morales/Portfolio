@@ -73,6 +73,9 @@ main{display:contents}main[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.sheet{opacity:1;transform:none;transition:none}.pg img{transition:none}}
 @media print{.prog,.top,.toc,.lb{display:none!important}.sheet{opacity:1!important;transform:none!important}.pg img{border-radius:0}.pg a{text-decoration:none}}
 </style>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XZXS31EFGF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XZXS31EFGF');</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -2265,7 +2268,7 @@ buildToc();
 (function(){
 window.dataLayer=window.dataLayer||[];
 function lang(){var m=document.querySelector('main:not([hidden])');return m?m.id:'pt';}
-function ev(name,extra){var p={event:name,idioma:lang()};if(extra)for(var k in extra)p[k]=extra[k];dataLayer.push(p);}
+function ev(name,extra){var p={idioma:lang()};if(extra)for(var k in extra)p[k]=extra[k];try{gtag('event',name,p);}catch(e){}}
 document.addEventListener('click',function(e){
   var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
   if(h.indexOf('wa.me')>-1)ev('clique_whatsapp');
