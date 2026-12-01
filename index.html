@@ -2,6 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WPVWX3WP');</script>
+<!-- End Google Tag Manager -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raphael Morales Simões · Portfólio / Portafolio / Portfolio</title>
 <meta name="description" content="Instrutor de tiro, segurança pessoal e formação institucional para civis, clubes de tiro, forças de segurança e empresas.">
@@ -71,6 +75,9 @@ main{display:contents}main[hidden]{display:none}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WPVWX3WP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <main id="pt" lang="pt-BR">
 <section class="sheet" aria-label="Capa"><div class="pg">
 <div style="position:relative;width:794px;height:1123px;overflow:hidden;background:#0E2A30;font-family:Inter,Arial,sans-serif">
@@ -2252,6 +2259,23 @@ document.addEventListener('keydown',function(e){if(lb.hidden){if(e.key==='Escape
 var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(pos+(dx<0?1:-1));tx=null;});
 window.addEventListener('beforeprint',function(){document.querySelectorAll('.sheet').forEach(function(s){s.classList.add('in');});});
 buildToc();
+})();
+</script>
+<script>
+(function(){
+window.dataLayer=window.dataLayer||[];
+function lang(){var m=document.querySelector('main:not([hidden])');return m?m.id:'pt';}
+function ev(name,extra){var p={event:name,idioma:lang()};if(extra)for(var k in extra)p[k]=extra[k];dataLayer.push(p);}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
+  if(h.indexOf('wa.me')>-1)ev('clique_whatsapp');
+  else if(h.indexOf('instagram.com')>-1)ev('clique_instagram');
+  else if(h.indexOf('linkedin.com')>-1)ev('clique_linkedin');
+  else if(h.indexOf('mailto:')===0)ev('clique_email');
+  else if(h.indexOf('youtube.com')>-1)ev('clique_youtube');
+  else if(a.id==='pdf')ev('salvar_pdf');
+  else if(a.dataset&&a.dataset.l)ev('troca_idioma',{novo_idioma:a.dataset.l});
+});
 })();
 </script>
 </body>
