@@ -107,9 +107,28 @@ main{display:contents}main[hidden]{display:none}
 .svcourse h4{margin:0;font:700 20px/1.2 'Playfair Display',Georgia,serif;color:#142328}
 .svmeta{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font:400 14px/1.4 Inter,Arial,sans-serif;color:#46545A}
 .svmeta b{font-weight:600;color:#7E5F2C;margin-right:4px}
+.svmonth{margin:14px 0 0;font:600 12px/1.3 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7E5F2C;border-bottom:1px solid #CDBFA5;padding-bottom:8px}
+.svmonth:first-child,.svex+.svmonth{margin-top:0}
+.svex{margin:0 0 4px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#7E5F2C;background:#EFE3C9;border-radius:8px;padding:10px 12px}
+.svcourse .svbtn{display:flex;align-items:center;justify-content:center;padding:14px 22px;min-height:48px}
 .svempty p{margin:0 0 16px;font:400 16px/1.55 Inter,Arial,sans-serif;color:#46545A}
 @media (max-width:640px){.svc{padding:40px 22px 48px}.svh{font-size:32px}.svcards,.svform,.svul{grid-template-columns:1fr}.svcourse{grid-template-columns:1fr}}
 @media print{.svc{display:none!important}}
+#pdf{display:inline-flex;align-items:center;gap:8px}
+#pdf svg{display:none}
+@media (max-width:420px){
+ .lang{left:10px;bottom:12px;padding:3px}.lang button{min-width:38px;padding:9px 8px}
+ .bar{right:10px;bottom:12px;gap:6px}
+ .bar a,.bar button{padding:12px 14px;font-size:13px;min-height:44px;box-sizing:border-box}
+ #pdf{padding:0;width:44px;justify-content:center}#pdf svg{display:block}#pdf span{display:none}
+}
+@media (max-width:330px){.bar a{padding:12px 11px}}
+.top{transition:transform .25s ease,opacity .25s ease}
+@media (max-width:600px){
+ .top{top:8px;right:8px;gap:6px}
+ .top .svtop,.top .cnt,.top .tocbtn{padding:9px 11px;font-size:12px;min-height:34px}
+ .top.hide{transform:translateY(-70px);opacity:0;pointer-events:none}
+}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XZXS31EFGF"></script>
@@ -2372,7 +2391,7 @@ main{display:contents}main[hidden]{display:none}
 </div>
 </section>
 </main>
-<div class="bar"><a href="https://wa.me/5584987795125" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="pdf" onclick="window.print()">Salvar PDF</button></div>
+<div class="bar"><a href="https://wa.me/5584987795125" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="pdf" onclick="window.print()" aria-label="Salvar PDF"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Salvar PDF</span></button></div>
 <div class="prog" aria-hidden="true"></div>
 <div class="top"><a class="svtop" href="#svc-pt">Serviços</a><span class="cnt" aria-live="polite">01 / 20</span><button type="button" class="tocbtn" aria-expanded="false" aria-controls="toc">Sumário</button></div>
 <nav class="toc" id="toc" hidden aria-label="Sumário"></nav>
@@ -2382,7 +2401,7 @@ main{display:contents}main[hidden]{display:none}
 var T={pt:{t:'Raphael Morales Simões · Portfólio de instrução e segurança',p:'Salvar PDF',h:'pt-BR'},es:{t:'Raphael Morales Simões · Portafolio de instrucción y seguridad',p:'Guardar PDF',h:'es'},en:{t:'Raphael Morales Simões · Instruction and security portfolio',p:'Save PDF',h:'en'}};
 function fit(){document.querySelectorAll('main:not([hidden]) .sheet').forEach(function(s){s.firstElementChild.style.transform='scale('+(s.clientWidth/794)+')';});}
 function setLang(l){['pt','es','en'].forEach(function(k){document.getElementById(k).hidden=(k!==l);});
-document.documentElement.lang=T[l].h;document.title=T[l].t;document.getElementById('pdf').textContent=T[l].p;
+document.documentElement.lang=T[l].h;document.title=T[l].t;document.querySelector('#pdf span').textContent=T[l].p;document.getElementById('pdf').setAttribute('aria-label',T[l].p);
 document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l);});
 try{localStorage.setItem('lang',l);}catch(e){}
 try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u);}catch(e){}
@@ -2477,7 +2496,17 @@ document.addEventListener('click',function(e){
    Exemplo de uma turma:
    {nome:"Combat Handgun Fundaments", data:"14/02/2027", local:"Ironside Academy, Natal/RN", valor:"R$ 000", vagas:"12"},
    Deixe a lista vazia [] para mostrar "lista de espera". */
+var CURSOS_EXEMPLO = true;  /* troque para false quando publicar turmas reais */
 var CURSOS = [
+  {nome:"Combat Handgun Fundaments", data:"16/01/2027", local:"Natal/RN", valor:"R$ 450", vagas:"12"},
+  {nome:"Concealed Carry (porte velado)", data:"23/01/2027", local:"Natal/RN", valor:"R$ 550", vagas:"10"},
+  {nome:"Under Pressure", data:"30/01/2027", local:"Natal/RN", valor:"R$ 650", vagas:"8"},
+  {nome:"Basic Pistol", data:"06/02/2027", local:"Natal/RN", valor:"R$ 350", vagas:"12"},
+  {nome:"Combat Handgun Fundaments", data:"20/02/2027", local:"Natal/RN", valor:"R$ 450", vagas:"12"},
+  {nome:"Tiro defensivo para mulheres", data:"27/02/2027", local:"Natal/RN", valor:"R$ 400", vagas:"10"},
+  {nome:"Basic Pistol", data:"06/03/2027", local:"Natal/RN", valor:"R$ 350", vagas:"12"},
+  {nome:"Concealed Carry (porte velado)", data:"13/03/2027", local:"Natal/RN", valor:"R$ 550", vagas:"10"},
+  {nome:"Under Pressure", data:"27/03/2027", local:"Natal/RN", valor:"R$ 650", vagas:"8"}
 ];
 (function(){
 var WA='5584987795125';
@@ -2487,7 +2516,12 @@ function lang(){var m=document.querySelector('main:not([hidden])');return m?m.id
 document.querySelectorAll('.svlist').forEach(function(box){
   var d=box.dataset,emp=box.parentNode.querySelector('.svempty');
   if(!CURSOS.length){emp.hidden=false;return;}
+  var MES={pt:['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+  var EX={pt:'Agenda de exemplo: datas e valores ilustrativos.',es:'Agenda de ejemplo: fechas y precios ilustrativos.',en:'Sample schedule: dates and prices are illustrative.'};
+  if(typeof CURSOS_EXEMPLO!=='undefined'&&CURSOS_EXEMPLO){var ex=document.createElement('p');ex.className='svex';ex.textContent=EX[d.lang];box.appendChild(ex);}
+  var lastM='';
   CURSOS.forEach(function(c){
+    var pp=(c.data||'').split('/');if(pp.length===3){var mk=pp[1]+'/'+pp[2];if(mk!==lastM){lastM=mk;var mh=document.createElement('p');mh.className='svmonth';var mn=MES[d.lang][parseInt(pp[1],10)-1];mh.textContent=(d.lang==='en'?mn+' '+pp[2]:mn.charAt(0).toUpperCase()+mn.slice(1)+' '+pp[2]);box.appendChild(mh);}}
     var el=document.createElement('div');el.className='svcourse';
     var info=document.createElement('div');var h=document.createElement('h4');h.textContent=c.nome;info.appendChild(h);
     var m=document.createElement('p');m.className='svmeta';
@@ -2517,6 +2551,12 @@ function upd(){var m=document.querySelector('main:not([hidden])');var l=m?m.id:'
 upd();document.querySelectorAll('.lang button').forEach(function(x){x.addEventListener('click',function(){setTimeout(upd,0);});});
 b.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(b.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});try{gtag('event','abrir_servicos');}catch(_){}});
 })();
+</script>
+<script>
+(function(){var top=document.querySelector('.top'),last=window.scrollY||0;
+window.addEventListener('scroll',function(){var y=window.scrollY||0;
+ if(window.innerWidth<=600&&document.getElementById('toc').hidden){if(y>last+6&&y>120)top.classList.add('hide');else if(y<last-6||y<120)top.classList.remove('hide');}
+ else top.classList.remove('hide');last=y;},{passive:true});})();
 </script>
 </body>
 </html>
