@@ -72,6 +72,44 @@ main{display:contents}main[hidden]{display:none}
 .lb .n{position:absolute;top:28px;left:0;right:0;text-align:center;font:600 12px/1 Inter,Arial,sans-serif;letter-spacing:.14em;color:#B9C6C6}
 @media (prefers-reduced-motion:reduce){.sheet{opacity:1;transform:none;transition:none}.pg img{transition:none}}
 @media print{.prog,.top,.toc,.lb{display:none!important}.sheet{opacity:1!important;transform:none!important}.pg img{border-radius:0}.pg a{text-decoration:none}}
+
+/* ---- serviços ---- */
+.svtop{font:600 13px/1 Inter,Arial,sans-serif;background:#D2AE72;color:#0E2A30;border-radius:20px;padding:11px 14px;text-decoration:none;min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center}
+.svtop:hover{background:#E0C28E}
+@media print{.svtop{display:none}}
+.svc{width:min(794px,100vw);box-sizing:border-box;background:#F4EFE4;color:#142328;padding:56px 56px 64px;font-family:Inter,Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35);scroll-margin-top:60px}
+.svk{margin:0;font:600 12px/1.3 Inter,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#7E5F2C}
+.svh{margin:10px 0 0;font:700 40px/1.08 'Playfair Display',Georgia,serif;color:#142328}
+.svl{margin:14px 0 0;font:400 16px/1.55 Inter,Arial,sans-serif;color:#46545A;max-width:600px}
+.svcards{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.svcard{display:flex;flex-direction:column;gap:8px;background:#0E2A30;color:#F4EFE4;border-radius:14px;padding:22px 20px;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.svcard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(14,42,48,.3)}
+.svcard h3{margin:0;font:700 21px/1.2 'Playfair Display',Georgia,serif}
+.svcard p{margin:0;font:400 14px/1.5 Inter,Arial,sans-serif;color:#C7D3D2}
+.svn{font:700 15px/1 'Playfair Display',Georgia,serif;color:#D2AE72}
+.svgo{margin-top:auto;padding-top:8px;font:600 13px/1 Inter,Arial,sans-serif;color:#D2AE72}
+.svbox{margin-top:34px;padding-top:28px;border-top:1px solid #CDBFA5;scroll-margin-top:70px}
+.svt{margin:8px 0 16px;font:700 28px/1.15 'Playfair Display',Georgia,serif;color:#142328}
+.svform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.svform label{display:flex;flex-direction:column;gap:6px;font:600 13px/1.3 Inter,Arial,sans-serif;color:#142328}
+.svform .full{grid-column:1/-1}
+.svform input,.svform select,.svform textarea{font:400 16px/1.4 Inter,Arial,sans-serif;color:#142328;background:#FDFAF4;border:1px solid #CDBFA5;border-radius:10px;padding:12px 12px;min-height:46px;box-sizing:border-box;width:100%}
+.svform input:focus,.svform select:focus,.svform textarea:focus{outline:2px solid #D2AE72;outline-offset:1px;border-color:#D2AE72}
+.svbtn{font:600 16px/1 Inter,Arial,sans-serif;background:#0E2A30;color:#F4EFE4;border:0;border-radius:12px;padding:16px 20px;min-height:52px;cursor:pointer;transition:background .2s}
+.svbtn:hover{background:#173A41}
+.sverr{margin:0;font:500 14px/1.4 Inter,Arial,sans-serif;color:#A1361F;min-height:0}
+.sverr:empty{display:none}
+.svul{margin:0 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.svul li{font:500 15px/1.4 Inter,Arial,sans-serif;color:#142328;padding-left:18px;position:relative}
+.svul li:before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:#D2AE72}
+.svlist{display:flex;flex-direction:column;gap:12px}
+.svcourse{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;background:#FDFAF4;border:1px solid #E2D5BD;border-radius:14px;padding:18px 20px}
+.svcourse h4{margin:0;font:700 20px/1.2 'Playfair Display',Georgia,serif;color:#142328}
+.svmeta{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font:400 14px/1.4 Inter,Arial,sans-serif;color:#46545A}
+.svmeta b{font-weight:600;color:#7E5F2C;margin-right:4px}
+.svempty p{margin:0 0 16px;font:400 16px/1.55 Inter,Arial,sans-serif;color:#46545A}
+@media (max-width:640px){.svc{padding:40px 22px 48px}.svh{font-size:32px}.svcards,.svform,.svul{grid-template-columns:1fr}.svcourse{grid-template-columns:1fr}}
+@media print{.svc{display:none!important}}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XZXS31EFGF"></script>
@@ -780,6 +818,57 @@ main{display:contents}main[hidden]{display:none}
 </div>
 </div>
 </div></section>
+<section class="svc" id="svc-pt" aria-labelledby="pt-svch">
+<p class="svk">Serviços</p>
+<h2 class="svh" id="pt-svch">Como posso ajudar você ou sua equipe</h2>
+<p class="svl">Escolha o serviço e envie sua solicitação. A conversa continua pelo WhatsApp, com resposta direta comigo.</p>
+<div class="svcards">
+<a class="svcard" href="#pt-aula"><span class="svn">01</span><h3>Aula particular</h3><p>Instrução individual ou para pequenos grupos, no seu ritmo, do primeiro contato com a arma ao nível avançado.</p><span class="svgo">Ver detalhes →</span></a>
+<a class="svcard" href="#pt-cursos"><span class="svn">02</span><h3>Agenda de cursos</h3><p>Turmas abertas com datas definidas. Veja as próximas e garanta sua vaga.</p><span class="svgo">Ver detalhes →</span></a>
+<a class="svcard" href="#pt-consult"><span class="svn">03</span><h3>Consultoria</h3><p>Para clubes de tiro, empresas e órgãos públicos: diagnóstico, protocolos de segurança e planos de treinamento para equipes.</p><span class="svgo">Ver detalhes →</span></a>
+</div>
+
+<div class="svbox" id="pt-aula">
+<p class="svk">01 · Aula particular</p><h3 class="svt">Agendar aula particular</h3>
+<form class="svform" data-kind="aula" data-intro="Olá, Raphael! Quero agendar uma aula particular." data-req="Preencha seu nome." novalidate>
+<label>Nome<input name="Nome" autocomplete="name" required></label>
+<label>Cidade<input name="Cidade" autocomplete="address-level2"></label>
+<label>Nível<select name="Nível"><option>Nunca atirei</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></label>
+<label>Número de pessoas<input name="Número de pessoas" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
+<label>Data preferida<input name="Data preferida" type="date"></label>
+<label>Período<select name="Período"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Indiferente</option></select></label>
+<label class="full">Mensagem (opcional)<textarea name="Mensagem (opcional)" rows="3"></textarea></label>
+<p class="sverr full" role="alert"></p>
+<button type="submit" class="svbtn full">Enviar pelo WhatsApp</button>
+</form>
+</div>
+
+<div class="svbox" id="pt-cursos">
+<p class="svk">02 · Agenda de cursos</p><h3 class="svt">Próximas turmas</h3>
+<div class="svlist" data-lang="pt" data-l-date="Data" data-l-place="Local" data-l-price="Investimento" data-l-seats="Vagas" data-l-enroll="Inscrever-me" data-intro="Olá, Raphael! Quero me inscrever no curso"></div>
+<div class="svempty" hidden><p>Novas turmas em breve. Entre na lista de espera e receba as datas em primeira mão.</p>
+<form class="svform" data-kind="lista-espera" data-intro="Olá, Raphael! Quero entrar na lista de espera das próximas turmas." data-req="Preencha seu nome." novalidate>
+<label>Nome<input name="Nome" autocomplete="name" required></label>
+<label>Cidade<input name="Cidade" autocomplete="address-level2"></label>
+<p class="sverr full" role="alert"></p>
+<button type="submit" class="svbtn full">Entrar na lista de espera</button>
+</form></div>
+</div>
+
+<div class="svbox" id="pt-consult">
+<p class="svk">03 · Consultoria</p><h3 class="svt">Solicitar proposta</h3>
+<ul class="svul"><li>Avaliação de protocolos de segurança</li><li>Plano de treinamento para equipes</li><li>Formação e nivelamento de instrutores</li><li>Segurança executiva e de eventos</li></ul>
+<form class="svform" data-kind="consultoria" data-intro="Olá, Raphael! Gostaria de uma proposta de consultoria." data-req="Preencha seu nome." novalidate>
+<label>Nome<input name="Nome" autocomplete="name" required></label>
+<label>Empresa ou instituição<input name="Empresa ou instituição" autocomplete="organization"></label>
+<label>Tipo<select name="Tipo"><option>Clube de tiro</option><option>Empresa privada</option><option>Órgão público</option><option>Outro</option></select></label>
+<label>Cidade<input name="Cidade" autocomplete="address-level2"></label>
+<label class="full">O que você precisa?<textarea name="O que você precisa?" rows="4"></textarea></label>
+<p class="sverr full" role="alert"></p>
+<button type="submit" class="svbtn full">Solicitar proposta</button>
+</form>
+</div>
+</section>
 </main>
 <main id="es" lang="es" hidden>
 <section class="sheet" aria-label="Portada"><div class="pg">
@@ -1480,6 +1569,57 @@ main{display:contents}main[hidden]{display:none}
 </div>
 </div>
 </div></section>
+<section class="svc" id="svc-es" aria-labelledby="es-svch">
+<p class="svk">Servicios</p>
+<h2 class="svh" id="es-svch">Cómo puedo ayudarte a ti o a tu equipo</h2>
+<p class="svl">Elige el servicio y envía tu solicitud. La conversación sigue por WhatsApp, directamente conmigo.</p>
+<div class="svcards">
+<a class="svcard" href="#es-aula"><span class="svn">01</span><h3>Clase particular</h3><p>Instrucción individual o para grupos pequeños, a tu ritmo, del primer contacto con el arma al nivel avanzado.</p><span class="svgo">Ver detalles →</span></a>
+<a class="svcard" href="#es-cursos"><span class="svn">02</span><h3>Agenda de cursos</h3><p>Grupos abiertos con fechas definidas. Mira los próximos y asegura tu lugar.</p><span class="svgo">Ver detalles →</span></a>
+<a class="svcard" href="#es-consult"><span class="svn">03</span><h3>Consultoría</h3><p>Para clubes de tiro, empresas e instituciones públicas: diagnóstico, protocolos de seguridad y planes de entrenamiento para equipos.</p><span class="svgo">Ver detalles →</span></a>
+</div>
+
+<div class="svbox" id="es-aula">
+<p class="svk">01 · Clase particular</p><h3 class="svt">Agendar clase particular</h3>
+<form class="svform" data-kind="aula" data-intro="¡Hola, Raphael! Quiero agendar una clase particular." data-req="Escribe tu nombre." novalidate>
+<label>Nombre<input name="Nombre" autocomplete="name" required></label>
+<label>Ciudad<input name="Ciudad" autocomplete="address-level2"></label>
+<label>Nivel<select name="Nivel"><option>Nunca he disparado</option><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></label>
+<label>Número de personas<input name="Número de personas" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
+<label>Fecha preferida<input name="Fecha preferida" type="date"></label>
+<label>Horario<select name="Horario"><option>Mañana</option><option>Tarde</option><option>Noche</option><option>Indistinto</option></select></label>
+<label class="full">Mensaje (opcional)<textarea name="Mensaje (opcional)" rows="3"></textarea></label>
+<p class="sverr full" role="alert"></p>
+<button type="submit" class="svbtn full">Enviar por WhatsApp</button>
+</form>
+</div>
+
+<div class="svbox" id="es-cursos">
+<p class="svk">02 · Agenda de cursos</p><h3 class="svt">Próximos grupos</h3>
+<div class="svlist" data-lang="es" data-l-date="Fecha" data-l-place="Lugar" data-l-price="Inversión" data-l-seats="Lugares" data-l-enroll="Inscribirme" data-intro="¡Hola, Raphael! Quiero inscribirme en el curso"></div>
+<div class="svempty" hidden><p>Nuevos grupos muy pronto. Únete a la lista de espera y recibe las fechas primero.</p>
+<form class="svform" data-kind="lista-espera" data-intro="¡Hola, Raphael! Quiero unirme a la lista de espera de los próximos grupos." data-req="Escribe tu nombre." novalidate>
+<label>Nombre<input name="Nombre" autocomplete="name" required></label>
+<label>Ciudad<input name="Ciudad" autocomplete="address-level2"></label>
+<p class="sverr full" role="alert"></p>
+<button type="submit" class="svbtn full">Unirme a la lista de espera</button>
+</form></div>
+</div>
+
+<div class="svbox" id="es-consult">
+<p class="svk">03 · Consultoría</p><h3 class="svt">Solicitar propuesta</h3>
+<ul class="svul"><li>Evaluación de protocolos de seguridad</li><li>Plan de entrenamiento para equipos</li><li>Formación y nivelación de instructores</li><li>Seguridad ejecutiva y de eventos</li></ul>
+<form class="svform" data-kind="consultoria" data-intro="¡Hola, Raphael! Me gustaría una propuesta de consultoría." data-req="Escribe tu nombre." novalidate>
+<label>Nombre<input name="Nombre" autocomplete="name" required></label>
+<label>Empresa o institución<input name="Empresa o institución" autocomplete="organization"></label>
+<label>Tipo<select name="Tipo"><option>Club de tiro</option><option>Empresa privada</option><option>Institución pública</option><option>Otro</option></select></label>
+<label>Ciudad<input name="Ciudad" autocomplete="address-level2"></label>
+<label class="full">¿Qué necesitas?<textarea name="¿Qué necesitas?" rows="4"></textarea></label>
+<p class="sverr full" role="alert"></p>
+<button type="submit" class="svbtn full">Solicitar propuesta</button>
+</form>
+</div>
+</section>
 </main>
 <main id="en" lang="en" hidden>
 <section class="sheet" aria-label="Cover"><div class="pg">
@@ -2180,10 +2320,61 @@ main{display:contents}main[hidden]{display:none}
 </div>
 </div>
 </div></section>
+<section class="svc" id="svc-en" aria-labelledby="en-svch">
+<p class="svk">Services</p>
+<h2 class="svh" id="en-svch">How I can help you or your team</h2>
+<p class="svl">Choose a service and send your request. The conversation continues on WhatsApp, directly with me.</p>
+<div class="svcards">
+<a class="svcard" href="#en-aula"><span class="svn">01</span><h3>Private lesson</h3><p>One-on-one or small-group instruction at your pace, from first contact with a firearm to advanced level.</p><span class="svgo">See details →</span></a>
+<a class="svcard" href="#en-cursos"><span class="svn">02</span><h3>Course schedule</h3><p>Open classes with set dates. See what is coming up and save your spot.</p><span class="svgo">See details →</span></a>
+<a class="svcard" href="#en-consult"><span class="svn">03</span><h3>Consulting</h3><p>For shooting clubs, companies and public agencies: assessment, security protocols and team training plans.</p><span class="svgo">See details →</span></a>
+</div>
+
+<div class="svbox" id="en-aula">
+<p class="svk">01 · Private lesson</p><h3 class="svt">Book a private lesson</h3>
+<form class="svform" data-kind="aula" data-intro="Hi Raphael! I would like to book a private lesson." data-req="Please enter your name." novalidate>
+<label>Name<input name="Name" autocomplete="name" required></label>
+<label>City<input name="City" autocomplete="address-level2"></label>
+<label>Level<select name="Level"><option>Never fired a gun</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+<label>Number of people<input name="Number of people" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
+<label>Preferred date<input name="Preferred date" type="date"></label>
+<label>Time of day<select name="Time of day"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any</option></select></label>
+<label class="full">Message (optional)<textarea name="Message (optional)" rows="3"></textarea></label>
+<p class="sverr full" role="alert"></p>
+<button type="submit" class="svbtn full">Send via WhatsApp</button>
+</form>
+</div>
+
+<div class="svbox" id="en-cursos">
+<p class="svk">02 · Course schedule</p><h3 class="svt">Upcoming classes</h3>
+<div class="svlist" data-lang="en" data-l-date="Date" data-l-place="Location" data-l-price="Price" data-l-seats="Spots" data-l-enroll="Enroll" data-intro="Hi Raphael! I would like to enroll in the course"></div>
+<div class="svempty" hidden><p>New classes coming soon. Join the waiting list and get the dates first.</p>
+<form class="svform" data-kind="lista-espera" data-intro="Hi Raphael! I would like to join the waiting list for upcoming classes." data-req="Please enter your name." novalidate>
+<label>Name<input name="Name" autocomplete="name" required></label>
+<label>City<input name="City" autocomplete="address-level2"></label>
+<p class="sverr full" role="alert"></p>
+<button type="submit" class="svbtn full">Join the waiting list</button>
+</form></div>
+</div>
+
+<div class="svbox" id="en-consult">
+<p class="svk">03 · Consulting</p><h3 class="svt">Request a proposal</h3>
+<ul class="svul"><li>Security protocol assessment</li><li>Team training plan</li><li>Instructor training and standardization</li><li>Executive and event security</li></ul>
+<form class="svform" data-kind="consultoria" data-intro="Hi Raphael! I would like a consulting proposal." data-req="Please enter your name." novalidate>
+<label>Name<input name="Name" autocomplete="name" required></label>
+<label>Company or institution<input name="Company or institution" autocomplete="organization"></label>
+<label>Type<select name="Type"><option>Shooting club</option><option>Private company</option><option>Public agency</option><option>Other</option></select></label>
+<label>City<input name="City" autocomplete="address-level2"></label>
+<label class="full">What do you need?<textarea name="What do you need?" rows="4"></textarea></label>
+<p class="sverr full" role="alert"></p>
+<button type="submit" class="svbtn full">Request a proposal</button>
+</form>
+</div>
+</section>
 </main>
 <div class="bar"><a href="https://wa.me/5584987795125" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="pdf" onclick="window.print()">Salvar PDF</button></div>
 <div class="prog" aria-hidden="true"></div>
-<div class="top"><span class="cnt" aria-live="polite">01 / 20</span><button type="button" class="tocbtn" aria-expanded="false" aria-controls="toc">Sumário</button></div>
+<div class="top"><a class="svtop" href="#svc-pt">Serviços</a><span class="cnt" aria-live="polite">01 / 20</span><button type="button" class="tocbtn" aria-expanded="false" aria-controls="toc">Sumário</button></div>
 <nav class="toc" id="toc" hidden aria-label="Sumário"></nav>
 <div class="lb" hidden role="dialog" aria-modal="true" aria-label="Foto"><span class="n"></span><button type="button" class="x" aria-label="Fechar">×</button><button type="button" class="pv" aria-label="Anterior">‹</button><img alt=""><p></p><button type="button" class="nx" aria-label="Próxima">›</button></div>
 <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt">PT</button><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div>
@@ -2279,6 +2470,52 @@ document.addEventListener('click',function(e){
   else if(a.id==='pdf')ev('salvar_pdf');
   else if(a.dataset&&a.dataset.l)ev('troca_idioma',{novo_idioma:a.dataset.l});
 });
+})();
+</script>
+<script>
+/* ===== AGENDA DE CURSOS: edite esta lista para publicar turmas =====
+   Exemplo de uma turma:
+   {nome:"Combat Handgun Fundaments", data:"14/02/2027", local:"Ironside Academy, Natal/RN", valor:"R$ 000", vagas:"12"},
+   Deixe a lista vazia [] para mostrar "lista de espera". */
+var CURSOS = [
+];
+(function(){
+var WA='5584987795125';
+function wa(txt){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(txt);}
+function ga(n,p){try{gtag('event',n,p||{});}catch(e){}}
+function lang(){var m=document.querySelector('main:not([hidden])');return m?m.id:'pt';}
+document.querySelectorAll('.svlist').forEach(function(box){
+  var d=box.dataset,emp=box.parentNode.querySelector('.svempty');
+  if(!CURSOS.length){emp.hidden=false;return;}
+  CURSOS.forEach(function(c){
+    var el=document.createElement('div');el.className='svcourse';
+    var info=document.createElement('div');var h=document.createElement('h4');h.textContent=c.nome;info.appendChild(h);
+    var m=document.createElement('p');m.className='svmeta';
+    [[d.lDate,c.data],[d.lPlace,c.local],[d.lPrice,c.valor],[d.lSeats,c.vagas]].forEach(function(x){if(!x[1])return;var s=document.createElement('span');var b=document.createElement('b');b.textContent=x[0]+':';s.appendChild(b);s.appendChild(document.createTextNode(x[1]));m.appendChild(s);});
+    info.appendChild(m);el.appendChild(info);
+    var a=document.createElement('a');a.className='svbtn';a.style.textDecoration='none';a.style.textAlign='center';a.textContent=d.lEnroll;
+    a.href=wa(d.intro+' "'+c.nome+'"'+(c.data?' ('+c.data+')':'')+'.');a.target='_blank';a.rel='noopener';
+    a.addEventListener('click',function(){ga('inscricao_curso',{curso:c.nome,idioma:lang()});});
+    el.appendChild(a);box.appendChild(el);});
+});
+document.querySelectorAll('.svform').forEach(function(f){
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var err=f.querySelector('.sverr'),nm=f.querySelector('[required]');
+    if(!nm.value.trim()){err.textContent=f.dataset.req;nm.focus();return;}err.textContent='';
+    var lines=[f.dataset.intro,''];
+    f.querySelectorAll('input,select,textarea').forEach(function(x){var v=(x.value||'').trim();if(!v)return;
+      if(x.type==='date'){var p=v.split('-');if(p.length===3)v=p[2]+'/'+p[1]+'/'+p[0];}
+      lines.push('• '+x.name+': '+v);});
+    ga('solicitacao_'+f.dataset.kind.replace('-','_'),{idioma:lang()});
+    window.open(wa(lines.join('\n')),'_blank','noopener');
+  });});
+})();
+</script>
+<script>
+(function(){var L={pt:'Serviços',es:'Servicios',en:'Services'};var b=document.querySelector('.svtop');
+function upd(){var m=document.querySelector('main:not([hidden])');var l=m?m.id:'pt';b.textContent=L[l];b.href='#svc-'+l;}
+upd();document.querySelectorAll('.lang button').forEach(function(x){x.addEventListener('click',function(){setTimeout(upd,0);});});
+b.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(b.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});try{gtag('event','abrir_servicos');}catch(_){}});
 })();
 </script>
 </body>
