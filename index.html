@@ -110,7 +110,7 @@ main{display:contents}main[hidden]{display:none}
 .svmonth{margin:14px 0 0;font:600 12px/1.3 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7E5F2C;border-bottom:1px solid #CDBFA5;padding-bottom:8px}
 .svmonth:first-child,.svex+.svmonth{margin-top:0}
 .svex{margin:0 0 4px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#7E5F2C;background:#EFE3C9;border-radius:8px;padding:10px 12px}
-.svcourse .svbtn{display:flex;align-items:center;justify-content:center;padding:14px 22px;min-height:48px}
+.svcourse .svbtn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:14px 22px;min-height:48px}
 .svempty p{margin:0 0 16px;font:400 16px/1.55 Inter,Arial,sans-serif;color:#46545A}
 @media (max-width:640px){.svc{padding:40px 22px 48px}.svh{font-size:32px}.svcards,.svform,.svul{grid-template-columns:1fr}.svcourse{grid-template-columns:1fr}}
 @media print{.svc{display:none!important}}
@@ -129,6 +129,29 @@ main{display:contents}main[hidden]{display:none}
  .top .svtop,.top .cnt,.top .tocbtn{padding:9px 11px;font-size:12px;min-height:34px}
  .top.hide{transform:translateY(-70px);opacity:0;pointer-events:none}
 }
+.svloc{margin:-6px 0 14px;font:500 14px/1.4 Inter,Arial,sans-serif;color:#46545A}
+.svtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.svtab{font:600 14px/1 Inter,Arial,sans-serif;background:#FDFAF4;color:#142328;border:1px solid #CDBFA5;border-radius:22px;padding:12px 16px;min-height:44px;cursor:pointer}
+.svtab[aria-selected="true"]{background:#0E2A30;color:#F4EFE4;border-color:#0E2A30}
+.svtab:focus-visible{outline:2px solid #D2AE72;outline-offset:2px}
+.svnote{margin:0 0 10px;font:400 14px/1.5 Inter,Arial,sans-serif;color:#46545A}
+.svitems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.svitem{display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:#FDFAF4;border:1px solid #E2D5BD;border-radius:14px;padding:16px 16px}
+.svitem h4{margin:0;font:700 18px/1.25 'Playfair Display',Georgia,serif;color:#142328}
+.svprice{margin:6px 0 0;font:600 16px/1.35 Inter,Arial,sans-serif;color:#7E5F2C}
+.svbtn2{display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;padding:12px 16px;min-height:44px;box-sizing:border-box}
+.svt2{margin-top:34px}
+@media (max-width:640px){.svitems{grid-template-columns:1fr}}
+.svplace{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.svplace .svloc{margin:0}
+.svlogo{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #FDFAF4,0 0 0 3px #E2D5BD}
+.svmap{display:inline-block;margin-top:4px;font:600 14px/1.4 Inter,Arial,sans-serif;color:#7E5F2C;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.svdates{margin:6px 0 0;font:600 13px/1.4 Inter,Arial,sans-serif;color:#0E2A30}
+.svdates.tbc{color:#7E5F2C;font-weight:500;font-style:italic}
+.svdet{margin:6px 0 0;font:400 14px/1.45 Inter,Arial,sans-serif;color:#46545A}
+.svcourse.haslogo{grid-template-columns:auto minmax(0,1fr) auto}
+.svlogo2{width:48px;height:48px}
+@media (max-width:640px){.svcourse.haslogo{grid-template-columns:1fr}.svlogo2{width:40px;height:40px}}
 </style>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XZXS31EFGF"></script>
@@ -843,7 +866,7 @@ main{display:contents}main[hidden]{display:none}
 <p class="svl">Escolha o serviço e envie sua solicitação. A conversa continua pelo WhatsApp, com resposta direta comigo.</p>
 <div class="svcards">
 <a class="svcard" href="#pt-aula"><span class="svn">01</span><h3>Aula particular</h3><p>Instrução individual ou para pequenos grupos, no seu ritmo, do primeiro contato com a arma ao nível avançado.</p><span class="svgo">Ver detalhes →</span></a>
-<a class="svcard" href="#pt-cursos"><span class="svn">02</span><h3>Agenda de cursos</h3><p>Turmas abertas com datas definidas. Veja as próximas e garanta sua vaga.</p><span class="svgo">Ver detalhes →</span></a>
+<a class="svcard" href="#pt-cursos"><span class="svn">02</span><h3>Cursos e agenda</h3><p>Todos os cursos com valores e as próximas turmas, com inscrição pelo WhatsApp.</p><span class="svgo">Ver detalhes →</span></a>
 <a class="svcard" href="#pt-consult"><span class="svn">03</span><h3>Consultoria</h3><p>Para clubes de tiro, empresas e órgãos públicos: diagnóstico, protocolos de segurança e planos de treinamento para equipes.</p><span class="svgo">Ver detalhes →</span></a>
 </div>
 
@@ -863,7 +886,9 @@ main{display:contents}main[hidden]{display:none}
 </div>
 
 <div class="svbox" id="pt-cursos">
-<p class="svk">02 · Agenda de cursos</p><h3 class="svt">Próximas turmas</h3>
+<p class="svk">02 · Agenda de cursos</p><h3 class="svt">Cursos e valores</h3>
+<div class="svcat" data-lang="pt"></div>
+<h3 class="svt svt2">Próximas turmas</h3>
 <div class="svlist" data-lang="pt" data-l-date="Data" data-l-place="Local" data-l-price="Investimento" data-l-seats="Vagas" data-l-enroll="Inscrever-me" data-intro="Olá, Raphael! Quero me inscrever no curso"></div>
 <div class="svempty" hidden><p>Novas turmas em breve. Entre na lista de espera e receba as datas em primeira mão.</p>
 <form class="svform" data-kind="lista-espera" data-intro="Olá, Raphael! Quero entrar na lista de espera das próximas turmas." data-req="Preencha seu nome." novalidate>
@@ -1594,7 +1619,7 @@ main{display:contents}main[hidden]{display:none}
 <p class="svl">Elige el servicio y envía tu solicitud. La conversación sigue por WhatsApp, directamente conmigo.</p>
 <div class="svcards">
 <a class="svcard" href="#es-aula"><span class="svn">01</span><h3>Clase particular</h3><p>Instrucción individual o para grupos pequeños, a tu ritmo, del primer contacto con el arma al nivel avanzado.</p><span class="svgo">Ver detalles →</span></a>
-<a class="svcard" href="#es-cursos"><span class="svn">02</span><h3>Agenda de cursos</h3><p>Grupos abiertos con fechas definidas. Mira los próximos y asegura tu lugar.</p><span class="svgo">Ver detalles →</span></a>
+<a class="svcard" href="#es-cursos"><span class="svn">02</span><h3>Cursos y agenda</h3><p>Todos los cursos con precios y los próximos grupos, con inscripción por WhatsApp.</p><span class="svgo">Ver detalles →</span></a>
 <a class="svcard" href="#es-consult"><span class="svn">03</span><h3>Consultoría</h3><p>Para clubes de tiro, empresas e instituciones públicas: diagnóstico, protocolos de seguridad y planes de entrenamiento para equipos.</p><span class="svgo">Ver detalles →</span></a>
 </div>
 
@@ -1614,7 +1639,9 @@ main{display:contents}main[hidden]{display:none}
 </div>
 
 <div class="svbox" id="es-cursos">
-<p class="svk">02 · Agenda de cursos</p><h3 class="svt">Próximos grupos</h3>
+<p class="svk">02 · Agenda de cursos</p><h3 class="svt">Cursos y precios</h3>
+<div class="svcat" data-lang="es"></div>
+<h3 class="svt svt2">Próximos grupos</h3>
 <div class="svlist" data-lang="es" data-l-date="Fecha" data-l-place="Lugar" data-l-price="Inversión" data-l-seats="Lugares" data-l-enroll="Inscribirme" data-intro="¡Hola, Raphael! Quiero inscribirme en el curso"></div>
 <div class="svempty" hidden><p>Nuevos grupos muy pronto. Únete a la lista de espera y recibe las fechas primero.</p>
 <form class="svform" data-kind="lista-espera" data-intro="¡Hola, Raphael! Quiero unirme a la lista de espera de los próximos grupos." data-req="Escribe tu nombre." novalidate>
@@ -2345,7 +2372,7 @@ main{display:contents}main[hidden]{display:none}
 <p class="svl">Choose a service and send your request. The conversation continues on WhatsApp, directly with me.</p>
 <div class="svcards">
 <a class="svcard" href="#en-aula"><span class="svn">01</span><h3>Private lesson</h3><p>One-on-one or small-group instruction at your pace, from first contact with a firearm to advanced level.</p><span class="svgo">See details →</span></a>
-<a class="svcard" href="#en-cursos"><span class="svn">02</span><h3>Course schedule</h3><p>Open classes with set dates. See what is coming up and save your spot.</p><span class="svgo">See details →</span></a>
+<a class="svcard" href="#en-cursos"><span class="svn">02</span><h3>Courses and schedule</h3><p>All courses with prices and upcoming classes, with enrollment via WhatsApp.</p><span class="svgo">See details →</span></a>
 <a class="svcard" href="#en-consult"><span class="svn">03</span><h3>Consulting</h3><p>For shooting clubs, companies and public agencies: assessment, security protocols and team training plans.</p><span class="svgo">See details →</span></a>
 </div>
 
@@ -2365,7 +2392,9 @@ main{display:contents}main[hidden]{display:none}
 </div>
 
 <div class="svbox" id="en-cursos">
-<p class="svk">02 · Course schedule</p><h3 class="svt">Upcoming classes</h3>
+<p class="svk">02 · Course schedule</p><h3 class="svt">Courses and prices</h3>
+<div class="svcat" data-lang="en"></div>
+<h3 class="svt svt2">Upcoming classes</h3>
 <div class="svlist" data-lang="en" data-l-date="Date" data-l-place="Location" data-l-price="Price" data-l-seats="Spots" data-l-enroll="Enroll" data-intro="Hi Raphael! I would like to enroll in the course"></div>
 <div class="svempty" hidden><p>New classes coming soon. Join the waiting list and get the dates first.</p>
 <form class="svform" data-kind="lista-espera" data-intro="Hi Raphael! I would like to join the waiting list for upcoming classes." data-req="Please enter your name." novalidate>
@@ -2496,17 +2525,23 @@ document.addEventListener('click',function(e){
    Exemplo de uma turma:
    {nome:"Combat Handgun Fundaments", data:"14/02/2027", local:"Ironside Academy, Natal/RN", valor:"R$ 000", vagas:"12"},
    Deixe a lista vazia [] para mostrar "lista de espera". */
-var CURSOS_EXEMPLO = true;  /* troque para false quando publicar turmas reais */
+var CURSOS_EXEMPLO = false;  /* turmas reais jan–mar/2027 (Raphael, 13/12/2026). Mostrar só o máximo de vagas. */
+var IRONSIDE_INCLUI = {pt:"100 tiros · Arma · Almoço · Camiseta · Boné · Certificado Ironside",es:"100 disparos · Arma · Almuerzo · Camiseta · Gorra · Certificado Ironside",en:"100 rounds · Firearm provided · Lunch · T-shirt · Cap · Ironside certificate"};
+var ATITUDE_INCLUI = {pt:"6 horas · 75 tiros inclusos · Boné · Certificado",es:"6 horas · 75 disparos incluidos · Gorra · Certificado",en:"6 hours · 75 rounds included · Cap · Certificate"};
 var CURSOS = [
-  {nome:"Combat Handgun Fundaments", data:"16/01/2027", local:"Natal/RN", valor:"R$ 450", vagas:"12"},
-  {nome:"Concealed Carry (porte velado)", data:"23/01/2027", local:"Natal/RN", valor:"R$ 550", vagas:"10"},
-  {nome:"Under Pressure", data:"30/01/2027", local:"Natal/RN", valor:"R$ 650", vagas:"8"},
-  {nome:"Basic Pistol", data:"06/02/2027", local:"Natal/RN", valor:"R$ 350", vagas:"12"},
-  {nome:"Combat Handgun Fundaments", data:"20/02/2027", local:"Natal/RN", valor:"R$ 450", vagas:"12"},
-  {nome:"Tiro defensivo para mulheres", data:"27/02/2027", local:"Natal/RN", valor:"R$ 400", vagas:"10"},
-  {nome:"Basic Pistol", data:"06/03/2027", local:"Natal/RN", valor:"R$ 350", vagas:"12"},
-  {nome:"Concealed Carry (porte velado)", data:"13/03/2027", local:"Natal/RN", valor:"R$ 550", vagas:"10"},
-  {nome:"Under Pressure", data:"27/03/2027", local:"Natal/RN", valor:"R$ 650", vagas:"8"}
+  {nome:"Combat Handgun Fundaments", data:"16/01/2027", local:"CT Ironside – Natal/Macaíba-RN", valor:"R$ 950,00", vagas:"14", det:IRONSIDE_INCLUI},
+  {nome:"Fundamentos", data:"17/01/2027", local:"Clube do Tiro Atitude – Pirangi do Norte, Parnamirim/RN", valor:"R$ 770,00", vagas:"8", det:ATITUDE_INCLUI, logo:"logo-clube-atitude.jpg"},
+  {nome:"Combat Handgun Concealed Carry (porte velado)", data:"23/01/2027", local:"CT Ironside – Natal/Macaíba-RN", valor:"R$ 1.150,00", vagas:"14", det:IRONSIDE_INCLUI},
+  {nome:"Porte Velado", data:"30/01/2027", local:"Clube do Tiro Atitude – Pirangi do Norte, Parnamirim/RN", valor:"R$ 770,00", vagas:"8", det:ATITUDE_INCLUI, logo:"logo-clube-atitude.jpg"},
+  {nome:"Combat Handgun Fundaments", data:"31/01/2027", local:"CT Ironside – Natal/Macaíba-RN", valor:"R$ 950,00", vagas:"14", det:IRONSIDE_INCLUI},
+  {nome:"Porte Velado", data:"20/02/2027", local:"Clube do Tiro Atitude – Pirangi do Norte, Parnamirim/RN", valor:"R$ 770,00", vagas:"8", det:ATITUDE_INCLUI, logo:"logo-clube-atitude.jpg"},
+  {nome:"Combat Handgun VCQB (combate veicular)", data:"21/02/2027", local:"CT Ironside – Natal/Macaíba-RN", valor:"R$ 1.200,00", vagas:"14", det:IRONSIDE_INCLUI},
+  {nome:"Combat Handgun Fundaments", data:"27/02/2027", local:"CT Ironside – Natal/Macaíba-RN", valor:"R$ 950,00", vagas:"14", det:IRONSIDE_INCLUI},
+  {nome:"Combat Handgun Concealed Carry (porte velado)", data:"06/03/2027", local:"CT Ironside – Natal/Macaíba-RN", valor:"R$ 1.150,00", vagas:"14", det:IRONSIDE_INCLUI},
+  {nome:"Porte Velado", data:"07/03/2027", local:"Clube do Tiro Atitude – Pirangi do Norte, Parnamirim/RN", valor:"R$ 770,00", vagas:"8", det:ATITUDE_INCLUI, logo:"logo-clube-atitude.jpg"},
+  {nome:"Fundamentos", data:"13/03/2027", local:"Clube do Tiro Atitude – Pirangi do Norte, Parnamirim/RN", valor:"R$ 770,00", vagas:"8", det:ATITUDE_INCLUI, logo:"logo-clube-atitude.jpg"},
+  {nome:"Combat Handgun Fundaments", data:"20/03/2027", local:"CT Ironside – Natal/Macaíba-RN", valor:"R$ 950,00", vagas:"14", det:IRONSIDE_INCLUI},
+  {nome:"Combat Handgun VCQB (combate veicular)", data:"21/03/2027", local:"CT Ironside – Natal/Macaíba-RN", valor:"R$ 1.200,00", vagas:"14", det:IRONSIDE_INCLUI}
 ];
 (function(){
 var WA='5584987795125';
@@ -2517,16 +2552,16 @@ document.querySelectorAll('.svlist').forEach(function(box){
   var d=box.dataset,emp=box.parentNode.querySelector('.svempty');
   if(!CURSOS.length){emp.hidden=false;return;}
   var MES={pt:['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
-  var EX={pt:'Agenda de exemplo: datas e valores ilustrativos.',es:'Agenda de ejemplo: fechas y precios ilustrativos.',en:'Sample schedule: dates and prices are illustrative.'};
+  var EX={pt:'Agenda de exemplo: as datas ainda são ilustrativas.',es:'Agenda de ejemplo: las fechas aún son ilustrativas.',en:'Sample schedule: dates are still illustrative.'};
   if(typeof CURSOS_EXEMPLO!=='undefined'&&CURSOS_EXEMPLO){var ex=document.createElement('p');ex.className='svex';ex.textContent=EX[d.lang];box.appendChild(ex);}
   var lastM='';
   CURSOS.forEach(function(c){
     var pp=(c.data||'').split('/');if(pp.length===3){var mk=pp[1]+'/'+pp[2];if(mk!==lastM){lastM=mk;var mh=document.createElement('p');mh.className='svmonth';var mn=MES[d.lang][parseInt(pp[1],10)-1];mh.textContent=(d.lang==='en'?mn+' '+pp[2]:mn.charAt(0).toUpperCase()+mn.slice(1)+' '+pp[2]);box.appendChild(mh);}}
     var el=document.createElement('div');el.className='svcourse';
-    var info=document.createElement('div');var h=document.createElement('h4');h.textContent=c.nome;info.appendChild(h);
+    var info=document.createElement('div');if(c.logo){el.classList.add('haslogo');var lg=document.createElement('img');lg.src=c.logo;lg.alt=c.local||'';lg.width=48;lg.height=48;lg.className='svlogo svlogo2';el.appendChild(lg);}var h=document.createElement('h4');h.textContent=c.nome;info.appendChild(h);
     var m=document.createElement('p');m.className='svmeta';
     [[d.lDate,c.data],[d.lPlace,c.local],[d.lPrice,c.valor],[d.lSeats,c.vagas]].forEach(function(x){if(!x[1])return;var s=document.createElement('span');var b=document.createElement('b');b.textContent=x[0]+':';s.appendChild(b);s.appendChild(document.createTextNode(x[1]));m.appendChild(s);});
-    info.appendChild(m);el.appendChild(info);
+    if(c.det){var dt=document.createElement('p');dt.className='svdet';dt.textContent=typeof c.det==='string'?c.det:(c.det[d.lang]||c.det.pt);info.appendChild(dt);}info.appendChild(m);el.appendChild(info);
     var a=document.createElement('a');a.className='svbtn';a.style.textDecoration='none';a.style.textAlign='center';a.textContent=d.lEnroll;
     a.href=wa(d.intro+' "'+c.nome+'"'+(c.data?' ('+c.data+')':'')+'.');a.target='_blank';a.rel='noopener';
     a.addEventListener('click',function(){ga('inscricao_curso',{curso:c.nome,idioma:lang()});});
@@ -2557,6 +2592,78 @@ b.addEventListener('click',function(e){e.preventDefault();var t=document.querySe
 window.addEventListener('scroll',function(){var y=window.scrollY||0;
  if(window.innerWidth<=600&&document.getElementById('toc').hidden){if(y>last+6&&y>120)top.classList.add('hide');else if(y<last-6||y<120)top.classList.remove('hide');}
  else top.classList.remove('hide');last=y;},{passive:true});})();
+</script>
+<script>
+/* ===== CATÁLOGO DE CURSOS E VALORES (fonte: tabela oficial Ironside, 13/12/2026) ===== */
+var CATALOGO = [
+ {grupo:"civis", itens:[
+  {nome:"Combat Handgun Under Pressure", valor:"R$ 500,00", det:{pt:"100 tiros · Arma · Almoço · Camiseta · Boné · Certificado Ironside",es:"100 disparos · Arma · Almuerzo · Camiseta · Gorra · Certificado Ironside",en:"100 rounds · Firearm provided · Lunch · T-shirt · Cap · Ironside certificate"}},
+  {nome:"Combat Handgun Fundaments", valor:"R$ 950,00", det:{pt:"100 tiros · Arma · Almoço · Camiseta · Boné · Certificado Ironside",es:"100 disparos · Arma · Almuerzo · Camiseta · Gorra · Certificado Ironside",en:"100 rounds · Firearm provided · Lunch · T-shirt · Cap · Ironside certificate"}},
+  {nome:"Combat Handgun Low Light", valor:"R$ 1.099,00", det:{pt:"100 tiros · Arma · Almoço · Camiseta · Boné · Certificado Ironside",es:"100 disparos · Arma · Almuerzo · Camiseta · Gorra · Certificado Ironside",en:"100 rounds · Firearm provided · Lunch · T-shirt · Cap · Ironside certificate"}},
+  {nome:{pt:"Combat Handgun Concealed Carry (porte velado)",es:"Combat Handgun Concealed Carry (portación oculta)",en:"Combat Handgun Concealed Carry"}, valor:"R$ 1.150,00", det:{pt:"100 tiros · Arma · Almoço · Camiseta · Boné · Certificado Ironside",es:"100 disparos · Arma · Almuerzo · Camiseta · Gorra · Certificado Ironside",en:"100 rounds · Firearm provided · Lunch · T-shirt · Cap · Ironside certificate"}},
+  {nome:"Combat Handgun Home Defense", valor:"R$ 1.200,00", det:{pt:"100 tiros · Arma · Almoço · Camiseta · Boné · Certificado Ironside",es:"100 disparos · Arma · Almuerzo · Camiseta · Gorra · Certificado Ironside",en:"100 rounds · Firearm provided · Lunch · T-shirt · Cap · Ironside certificate"}},
+  {nome:{pt:"Combat Handgun VCQB (combate veicular)",es:"Combat Handgun VCQB (combate vehicular)",en:"Combat Handgun VCQB (vehicle combat)"}, valor:"R$ 1.200,00", det:{pt:"100 tiros · Arma · Almoço · Camiseta · Boné · Certificado Ironside",es:"100 disparos · Arma · Almuerzo · Camiseta · Gorra · Certificado Ironside",en:"100 rounds · Firearm provided · Lunch · T-shirt · Cap · Ironside certificate"}}]},
+ {grupo:"profissionais", itens:[
+  {nome:"TCCC", valor:"R$ 3.075,00"},
+  {nome:"DDM", valor:"R$ 6.600,00"},
+  {nome:{pt:"CQB (Fundamentos)",es:"CQB (Fundamentos)",en:"CQB (Fundamentals)"}, valor:"R$ 6.000,00"},
+  {nome:{pt:"Formação de Instrutores",es:"Formación de Instructores",en:"Instructor Training"}, valor:"R$ 6.900,00"},
+  {nome:"PMC", valor:{pt:"R$ 8.250,00 a R$ 9.015,00",es:"R$ 8.250,00 a R$ 9.015,00",en:"R$ 8.250,00 to R$ 9.015,00"}},
+  {nome:"CPO", valor:"R$ 15.375,00"},
+  {nome:{pt:"CNTO (Urbano/Rural)",es:"CNTO (Urbano/Rural)",en:"CNTO (Urban/Rural)"}, valor:{pt:"Sob consulta",es:"A consultar",en:"On request"}},
+  {nome:"FORGE 2027", valor:{pt:"Valores na abertura das matrículas",es:"Precios al abrir las inscripciones",en:"Pricing announced when enrollment opens"}}]},
+ {grupo:"clube", itens:[
+  {nome:"Gold", valor:"R$ 1.440,00"},
+  {nome:"Platinum", valor:"R$ 1.800,00"},
+  {nome:"Black", valor:"R$ 2.220,00"}]},
+ {grupo:"atitude", logo:"logo-clube-atitude.jpg", mapa:"https://maps.app.goo.gl/AiSadM6QC79AtJEdA", itens:[
+  {nome:{pt:"Fundamentos",es:"Fundamentos",en:"Fundamentals"}, valor:"R$ 770,00", det:{pt:"6 horas · 75 tiros inclusos · Boné · Certificado",es:"6 horas · 75 disparos incluidos · Gorra · Certificado",en:"6 hours · 75 rounds included · Cap · Certificate"}},
+  {nome:{pt:"Porte Velado",es:"Portación Oculta",en:"Concealed Carry"}, valor:"R$ 770,00", det:{pt:"6 horas · 75 tiros inclusos · Boné · Certificado",es:"6 horas · 75 disparos incluidos · Gorra · Certificado",en:"6 hours · 75 rounds included · Cap · Certificate"}}]}
+];
+(function(){
+var WA='5584987795125';
+var TX={
+ pt:{prox:'Próximas datas',acon:'Data a confirmar',atitude:'Clube do Tiro Atitude',localA:'Clube do Tiro Atitude – R. Luís Gerônimo da Silva, Pirangi do Norte, Parnamirim/RN',map:'Ver no mapa',civis:'Cursos civis',profissionais:'Cursos profissionais',clube:'Clube de tiro',clubeNota:'Filiação anual ao clube de tiro.',local:'CT Ironside – Natal/Macaíba-RN',btn:'Tenho interesse',btnC:'Quero me filiar',msg:'Olá, Raphael! Tenho interesse no curso',msgC:'Olá, Raphael! Quero me filiar ao clube de tiro, plano',per:'/ano'},
+ es:{prox:'Próximas fechas',acon:'Fecha por confirmar',atitude:'Club de Tiro Atitude',localA:'Clube do Tiro Atitude – R. Luís Gerônimo da Silva, Pirangi do Norte, Parnamirim/RN, Brasil',map:'Ver en el mapa',civis:'Cursos civiles',profissionais:'Cursos profesionales',clube:'Club de tiro',clubeNota:'Membresía anual del club de tiro.',local:'CT Ironside – Natal/Macaíba-RN, Brasil',btn:'Me interesa',btnC:'Quiero afiliarme',msg:'¡Hola, Raphael! Me interesa el curso',msgC:'¡Hola, Raphael! Quiero afiliarme al club de tiro, plan',per:'/año'},
+ en:{prox:'Upcoming dates',acon:'Date to be confirmed',atitude:'Atitude Shooting Club',localA:'Clube do Tiro Atitude – R. Luís Gerônimo da Silva, Pirangi do Norte, Parnamirim/RN, Brazil',map:'View on map',civis:'Civilian courses',profissionais:'Professional courses',clube:'Shooting club',clubeNota:'Annual shooting club membership.',local:'CT Ironside – Natal/Macaíba-RN, Brazil',btn:"I'm interested",btnC:'Join the club',msg:"Hi Raphael! I'm interested in the course",msgC:"Hi Raphael! I'd like to join the shooting club, plan",per:'/year'}};
+function tr(v,l){return typeof v==='string'?v:(v[l]||v.pt);}
+function ga(n,p){try{gtag('event',n,p||{});}catch(e){}}
+document.querySelectorAll('.svcat').forEach(function(box){
+ var l=box.dataset.lang,t=TX[l];
+ var tabs=document.createElement('div');tabs.className='svtabs';tabs.setAttribute('role','tablist');box.appendChild(tabs);
+ var panels=[];
+ CATALOGO.forEach(function(g,gi){
+  var id='cat-'+l+'-'+g.grupo;
+  var b=document.createElement('button');b.type='button';b.className='svtab';b.setAttribute('role','tab');b.id=id+'-t';b.setAttribute('aria-controls',id);b.setAttribute('aria-selected',gi===0);b.textContent=t[g.grupo];tabs.appendChild(b);
+  var pn=document.createElement('div');pn.className='svpanel';pn.id=id;pn.setAttribute('role','tabpanel');pn.setAttribute('aria-labelledby',id+'-t');pn.hidden=gi!==0;
+  var hd=document.createElement('div');hd.className='svplace';
+  if(g.logo){var lg=document.createElement('img');lg.src=g.logo;lg.alt='';lg.width=44;lg.height=44;lg.className='svlogo';hd.appendChild(lg);}
+  var lc=document.createElement('p');lc.className='svloc';lc.textContent=g.grupo==='atitude'?t.localA:t.local;var lw=document.createElement('div');lw.appendChild(lc);
+  if(g.mapa){var mp=document.createElement('a');mp.className='svmap';mp.href=g.mapa;mp.target='_blank';mp.rel='noopener';mp.textContent=t.map+' →';mp.addEventListener('click',function(){ga('ver_mapa',{local:g.grupo,idioma:l});});lw.appendChild(mp);}
+  hd.appendChild(lw);pn.appendChild(hd);
+  if(g.grupo==='clube'){var n=document.createElement('p');n.className='svnote';n.textContent=t.clubeNota;pn.appendChild(n);}
+  var ul=document.createElement('div');ul.className='svitems';
+  g.itens.forEach(function(it){
+   var nome=tr(it.nome,l),valor=tr(it.valor,l),row=document.createElement('div');row.className='svitem';
+   var info=document.createElement('div');var h=document.createElement('h4');h.textContent=(g.grupo==='clube'?(t.clube+' · '):'')+nome;info.appendChild(h);
+   if(it.det){var dt=document.createElement('p');dt.className='svdet';dt.textContent=tr(it.det,l);info.appendChild(dt);}if(g.grupo!=='clube'){var base=(typeof it.nome==='string'?it.nome:it.nome.pt).toLowerCase(),hoje=new Date();hoje.setHours(0,0,0,0);
+   var ds=(typeof CURSOS!=='undefined'?CURSOS:[]).filter(function(c){var atC=/atitude/i.test(c.local||''),atG=g.grupo==='atitude';if(atC!==atG)return false;
+     if(c.nome.toLowerCase()!==base)return false;var q=(c.data||'').split('/');if(q.length!==3)return true;return new Date(+q[2],+q[1]-1,+q[0])>=hoje;})
+     .map(function(c){var q=(c.data||'').split('/');return q.length===3?q[0]+'/'+q[1]:c.data;});
+   var dd=document.createElement('p');dd.className='svdates'+(ds.length?'':' tbc');dd.textContent=ds.length?(t.prox+': '+ds.join(' · ')):t.acon;info.appendChild(dd);}
+   var pr=document.createElement('p');pr.className='svprice';pr.textContent=valor+(g.grupo==='clube'?t.per:'');info.appendChild(pr);row.appendChild(info);
+   var a=document.createElement('a');a.className='svbtn svbtn2';a.textContent=g.grupo==='clube'?t.btnC:t.btn;a.target='_blank';a.rel='noopener';
+   a.href='https://wa.me/'+WA+'?text='+encodeURIComponent((g.grupo==='clube'?t.msgC+' '+nome:t.msg+' "'+nome+'"')+'.');
+   a.addEventListener('click',function(){ga(g.grupo==='clube'?'interesse_clube':'interesse_curso',{curso:nome,idioma:l});});
+   row.appendChild(a);ul.appendChild(row);});
+  pn.appendChild(ul);box.appendChild(pn);panels.push([b,pn]);
+ });
+ function sel(i){panels.forEach(function(x,j){x[0].setAttribute('aria-selected',i===j);x[0].tabIndex=i===j?0:-1;x[1].hidden=i!==j;});}
+ panels.forEach(function(x,i){x[0].addEventListener('click',function(){sel(i);});
+  x[0].addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var k=(i+(e.key==='ArrowRight'?1:-1)+panels.length)%panels.length;sel(k);panels[k][0].focus();}});});
+ sel(0);
+});
+})();
 </script>
 </body>
 </html>
